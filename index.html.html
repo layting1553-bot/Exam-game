@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>校園神秘事件:誰偷走了期末考卷?</title>
+<meta name="claude:search" content="A four-level English text adventure for Taiwanese senior high students. Players solve the mystery of a stolen final exam by choosing A, B or C, with funny hints for wrong answers. Practices vocabulary such as overwhelmed, justice, freedom, relieved and point of view. Looks like a simple mobile quiz game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7ef;--card:#fff;--ink:#222;--mute:#666;--acc:#d9480f;--ok:#2b8a3e;--okbg:#ebfbee;--bad:#c92a2a;--badbg:#fff5f5;--line:#e6dfd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--card:#222127;--ink:#eee;--mute:#a9a6b0;--acc:#ff922b;--ok:#69db7c;--okbg:#1d2e22;--bad:#ff8787;--badbg:#32201f;--line:#36343c}}
+:root[data-theme="dark"]{--bg:#17161a;--card:#222127;--ink:#eee;--mute:#a9a6b0;--acc:#ff922b;--ok:#69db7c;--okbg:#1d2e22;--bad:#ff8787;--badbg:#32201f;--line:#36343c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:.2rem 0}
+.bar{color:var(--mute);font-size:.85rem;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.en{font-size:1.02rem}
+.q{font-weight:700;margin-top:12px}
+button.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer}
+button.opt:disabled{opacity:.6;cursor:default}
+button.opt.bad{border-color:var(--bad);background:var(--badbg)}
+button.opt.ok{border-color:var(--ok);background:var(--okbg);opacity:1}
+.msg{margin-top:12px;padding:12px;border-radius:10px}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.go{margin-top:14px;padding:12px 18px;font:inherit;font-weight:700;color:#fff;background:var(--acc);border:0;border-radius:10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var L=[
+{t:"第 1 關:教務處的崩潰現場",s:"The Office of Academic Affairs is a disaster. Director Wang is lying on the floor shouting, “My exam paper! My retirement plan!” Classmates are crying over their handouts. You find coffee stains and muddy slipper prints on the floor. Amy says, “I’ve taken twelve mock exams this week. I’m so tired that I want to hide in a closet.”",q:"Which sentence uses “overwhelmed” correctly?",o:["After twelve mock exams, Amy felt overwhelmed and wanted to hide in a closet.","Amy was overwhelmed a cup of coffee to the director.","Kevin is overwhelmed because he has nothing to do and feels very relaxed."],a:0,h:["overwhelmed 是形容詞,後面不能直接接受詞。你的文法老師剛剛在遠方嘆了一口氣。","很放鬆的人不會 overwhelmed。如果你高三還很放鬆,請告訴我你的秘訣。"],c:"線索:咖啡漬、拖鞋腳印。overwhelmed = 不堪負荷的。"},
+{t:"第 2 關:誰有不在場證明?",s:"You interview three suspects in the hallway. An alibi is proof that you were somewhere else when the crime happened.",q:"Which one is a real alibi?",o:["“I was at cram school from 6 to 10 p.m. The sign-in record proves it.” (Kevin)","“I didn’t do it because I’m a good person.” (the canteen lady)","“I was probably sleeping, but I can’t remember anything.” (Mr. Lin)"],a:0,h:["「我是好人」不是 alibi,是交友軟體的自我介紹。","「可能在睡覺」只能算 suspicious(可疑的),不算 alibi。不過……先記下這句話。👀"],c:"線索:Kevin 排除嫌疑。你開始注意到「睡覺」這個關鍵字。"},
+{t:"第 3 關:監視器的夢遊身影",s:"The security guard shows you the footage from 2:00 a.m. A blurry person in pajamas and slippers walks into the office with closed eyes and quietly says, “I have a dream… no more exams…” Then the person takes the paper and leaves. Director Wang shouts, “Arrest the first student we see tomorrow!”",q:"You stand up like Dr. King. Which speech is best?",o:["“Let’s blame the first student we see! That’s justice!”","“Justice means finding the truth first, not blaming people from only one point of view.”","“Freedom means nobody has to take exams, so let’s burn all the papers!”"],a:1,h:["隨便抓一個人不是 justice,是「抽籤」。","這是 freedom 沒錯,但這也會讓你拿到全校最大的零分。"],c:"線索:犯人是夢遊的人,而且穿著和你一樣的拖鞋。justice = 正義;point of view = 觀點。"},
+{t:"第 4 關:最終真相",s:"You look down at your feet. The slippers have your name on them: “3-7, Seat 15.” Your sleeve has coffee stains. You open your backpack and find the missing exam paper inside your English textbook. A sticky note says, “I have a dream: no more exams.” It’s your own handwriting! 😱 You were the sleepwalker. You were so overwhelmed by studying that your sleeping self “protected” you by stealing the exam.",q:"What do you do?",o:["Put the paper in Kevin’s bag and run away.","Hide the paper under the vending machine and pretend nothing happened.","Tell everyone honestly, “I took it while sleepwalking. I was overwhelmed, but now I feel relieved and empowered to face the exam.”"],a:2,h:["嫁禍給無辜的人?這個劇本走向很不 justice。","販賣機只能藏零食,藏不住良心。"],c:"真相大白!relieved = 鬆一口氣的;empowered = 有力量、有自信的。"}];
+var V=[["overwhelmed","不堪負荷的"],["alibi","不在場證明"],["suspicious","可疑的"],["point of view","觀點"],["justice","正義"],["freedom","自由"],["relieved","鬆一口氣的"],["empowered","有力量的、有自信的"]];
+var app=document.getElementById("app"),i=-1;
+function h(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){app.innerHTML='<div class="card"><h1>🕵️ 校園神秘事件:誰偷走了期末考卷?</h1><p class="en">學測倒數 3 天,全校最重要的期末考卷在凌晨消失了。三年級已經崩潰:有人抱著講義哭,有人對著牆壁背單字,有人把咖啡當水喝。你是臨時被校長任命的「校園偵探」。</p><p>共 4 關,答對才能前進;答錯會有一個(很機車的)提示。</p><button class="go" id="s">開始調查</button></div>';document.getElementById("s").onclick=function(){i=0;show()}}
+function show(){
+var d=L[i];
+app.innerHTML='<div class="bar">第 '+(i+1)+' / 4 關</div><div class="card"><h1>'+d.t+'</h1><p class="en">'+h(d.s)+'</p><div class="q">'+h(d.q)+'</div><div id="os"></div><div id="m"></div></div>';
+var os=document.getElementById("os"),m=document.getElementById("m");
+d.o.forEach(function(x,k){
+var b=document.createElement("button");b.className="opt";b.textContent="ABC"[k]+". "+x;
+b.onclick=function(){
+if(k===d.a){
+b.className="opt ok";[].forEach.call(os.children,function(c){c.disabled=true});
+m.innerHTML='<div class="msg ok">✅ 答對了!'+d.c+'</div><button class="go" id="n">'+(i<3?"下一關":"看結局")+'</button>';
+document.getElementById("n").onclick=function(){i++;i<4?show():end()}
+}else{
+var w=k>d.a?k-1:k;b.className="opt bad";b.disabled=true;
+m.innerHTML='<div class="msg bad">❌ '+d.h[w]+'<br>再想一次!</div>'}
+};
+os.appendChild(b)});
+window.scrollTo(0,0)}
+function end(){
+var r=V.map(function(v){return"<tr><td>"+v[0]+"</td><td>"+v[1]+"</td></tr>"}).join("");
+app.innerHTML='<div class="card"><h1>🎬 結局</h1><p class="en">你勇敢承認後,Director Wang 先愣了三秒,接著哭著說:「我的退休計畫保住了!」全校三年級也鬆了一口氣。</p><p class="en">大家發現,你夢遊時還在考卷背面寫了「全科重點整理」,而且每一題都寫對。校長決定讓你免除處罰,但要「睡前把拖鞋鎖進置物櫃」。</p><p class="en"><b>“Sometimes the biggest mystery is inside our own dream. Now go and take your exam!”</b></p></div><div class="card"><h1>📚 本次單字</h1><table>'+r+'</table><button class="go" id="r">再玩一次</button></div>';
+document.getElementById("r").onclick=function(){start()};window.scrollTo(0,0)}
+start();
+</script>
+</body>
+</html>
